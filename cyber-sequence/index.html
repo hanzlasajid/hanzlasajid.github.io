@@ -1,11 +1,113 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cyber Sequence support</title><style>
-body{margin:0;background:#1E0B24;color:#FFF6E8;font:17px/1.6 -apple-system,system-ui,sans-serif}main{max-width:42rem;margin:auto;padding:48px 20px}
-h1{color:#D4E157;font-size:2rem;line-height:1.2;margin:0 0 4px}h2{color:#D4E157;font-size:1.2rem;margin:32px 0 6px}a{color:#D4E157}.d{color:#C9A9D0}nav{margin-top:48px;border-top:1px solid #7A4B85;padding-top:16px}
-</style></head><body><main><h1>Cyber Sequence support</h1><p class="d">Match the sequence. Beat the clock.</p>
-<p>Need help or found a problem? Write to <a href="mailto:hanzla.sajid@gmx.de">hanzla.sajid@gmx.de</a>. Please include your iPhone model and iOS version.</p>
-<h2>How do I play?</h2><p>Pick a number from the lit row, then from the lit column, and keep switching. Pick the numbers in the order shown at the top to finish a sequence. Each tile can be used once.</p>
-<h2>What do boosts do?</h2><p>One boost gives you 3 more moves, 30 more seconds or an extra life. You start with 3 for free.</p>
-<h2>I bought boosts and they haven't arrived</h2><p>Check your internet connection, then close the game and open it again. Purchases waiting for approval arrive once they are approved. If they are still missing, write to the address above.</p>
-<h2>Can I get a refund?</h2><p>Apple handles refunds. Ask for one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
-<h2>Will my boosts move to a new iPhone?</h2><p>They may not. Boosts are used up as you play, so Apple does not restore them.</p>
-<h2>How do I turn off the sound or vibration?</h2><p>Tap the gear and switch off Hum, Button sounds or Haptics.</p><nav><a href="privacy/">Privacy policy</a></nav></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber Sequence: a number puzzle against the clock</title>
+<meta name="description" content="Pick from a row, then a column. Line up every sequence before the clock runs out. Coming soon to iPhone.">
+<meta name="theme-color" content="#1E0B24">
+<meta property="og:title" content="Cyber Sequence">
+<meta property="og:description" content="Match the sequence. Beat the clock. Coming soon to iPhone.">
+<meta property="og:image" content="https://hanzlasajid.github.io/cyber-sequence/media/share.png">
+<meta property="og:url" content="https://hanzlasajid.github.io/cyber-sequence/">
+<link rel="icon" href="media/icon.png">
+<link rel="apple-touch-icon" href="media/icon.png">
+<link rel="preload" href="fonts/Oxanium.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Oxanium;src:url(fonts/Oxanium.ttf);font-weight:200 800;font-display:swap}
+:root{--ground:#1E0B24;--panel:#351540;--ice:#FFF6E8;--lime:#D4E157;--wire:#7A4B85;--dim:#C9A9D0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ice);font:400 1.0625rem/1.55 Oxanium,system-ui,sans-serif}
+a{color:var(--lime);text-underline-offset:.2em}
+a:focus-visible,video:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.wrap{max-width:68rem;margin:auto;padding:0 20px}
+h1,h2,h3{color:var(--lime);line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(3.4rem,11vw,6.6rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,5vw,2.7rem);font-weight:700}
+h3{font-size:1.3rem;font-weight:700;line-height:1.2}
+p{margin:0}
+video{display:block;width:100%;height:auto;background:var(--ground)}
+.hero{display:grid;gap:44px;align-items:center;padding-block:48px 72px}
+.hero>div{display:grid;gap:26px;justify-items:start;min-width:0}
+.lead{font-size:1.25rem;max-width:30rem}
+.run{display:flex;align-items:center;width:100%;max-width:24rem}
+.run b{flex:none;width:clamp(42px,12vw,54px);aspect-ratio:1;display:grid;place-items:center;font-size:1.5rem;font-weight:700;border:1.5px solid var(--wire);border-radius:4px;background:var(--panel);color:var(--dim)}
+.run i{flex:1;height:2px;background:var(--wire)}
+.run .on{background:var(--lime);border-color:var(--lime);color:var(--ground)}
+.run i.on{height:4px}
+.stores{display:flex;flex-wrap:wrap;gap:12px;list-style:none;margin:0;padding:0}
+.stores{width:100%;max-width:24rem}.stores>li{flex:1 1 9rem}
+.stores>li>*{display:block;padding:12px 20px;border-radius:4px;border:1.5px solid var(--wire);background:var(--panel);font-size:1.15rem;font-weight:700;line-height:1.3;text-decoration:none}
+.stores small{display:block;font-size:.9rem;font-weight:500;color:var(--dim)}
+.stores a{background:var(--lime);border-color:var(--lime);color:var(--ground)}
+.stores a small{color:inherit}
+.trailer{width:min(100%,19rem);margin-inline:auto;border:2px solid var(--wire);border-radius:26px;overflow:hidden}
+section{padding-block:64px;border-top:1px solid var(--wire)}
+.clips{display:grid;gap:44px;margin-top:36px}
+.clips figure{margin:0;display:grid;gap:18px;align-content:start}
+.clips video{max-width:19rem;border:1.5px solid var(--wire);border-radius:14px}
+.clips p{margin-top:6px;max-width:26rem}
+.notes{display:grid;gap:36px;margin-top:32px;max-width:44rem}
+.notes ul{margin:10px 0 0;padding-left:1.2em}
+.notes li{margin-block:5px}
+.notes li::marker{color:var(--lime)}
+.when{color:var(--dim)}
+footer{border-top:1px solid var(--wire);padding-block:28px 48px;color:var(--dim)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px}
+@media(min-width:48rem){
+ .hero{grid-template-columns:1fr 20rem;gap:64px;padding-block:72px 88px}
+ .clips{grid-template-columns:repeat(3,1fr);gap:32px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>Cyber<br>Sequence</h1>
+    <div class="run" aria-hidden="true"><b class="on">3</b><i class="on"></i><b class="on">1</b><i class="on"></i><b class="on">5</b><i></i><b>2</b><i></i><b>6</b></div>
+    <p class="lead">A number puzzle against the clock. Find one path through the grid and match every sequence before time runs out.</p>
+    <ul class="stores">
+      <!-- On release day, replace this item with:
+      <li><a href="https://apps.apple.com/app/id6852199027"><small>For iPhone</small>App Store</a></li> -->
+      <li><span><small>iPhone</small>Coming soon</span></li>
+      <li><span><small>Android</small>Coming soon</span></li>
+    </ul>
+  </div>
+  <div class="trailer"><video controls playsinline preload="none" width="886" height="1920" poster="media/trailer.jpg" src="media/trailer.mp4" aria-label="Trailer: 23 seconds of gameplay from levels 1, 8 and 13"></video></div>
+</div>
+
+<section><div class="wrap">
+  <h2>How it plays</h2>
+  <div class="clips">
+    <figure><video class="loop" controls muted loop playsinline preload="none" width="540" height="1102" poster="media/pick.jpg" src="media/pick.mp4" aria-label="A path being picked on a 5 by 5 board"></video>
+      <figcaption><h3>Row, then column</h3><p>Pick a number from the lit row. That turns you down its column, and your next pick turns you across again.</p></figcaption></figure>
+    <figure><video class="loop" controls muted loop playsinline preload="none" width="540" height="1102" poster="media/clear.jpg" src="media/clear.mp4" aria-label="Three sequences finished with one path on a 6 by 6 board"></video>
+      <figcaption><h3>One path, three sequences</h3><p>One number can end a sequence and start the next. Spot the overlap to fit them all in.</p></figcaption></figure>
+    <figure><video class="loop" controls muted loop playsinline preload="none" width="540" height="1102" poster="media/clock.jpg" src="media/clock.mp4" aria-label="A 7 by 7 board cleared with about two seconds left"></video>
+      <figcaption><h3>Beat the clock</h3><p>Boards grow and time shrinks. When it runs low, the picture starts to break up.</p></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="release-notes"><div class="wrap">
+  <h2>Release notes</h2>
+  <div class="notes">
+    <article><h3>Version 1.0</h3><p class="when">First release, coming soon to iPhone</p>
+      <ul><li>Boards from 5 by 5 to 7 by 7, with less time as you climb</li><li>A guided first round that teaches you as you play</li><li>Three lives in each run, and one free undo on every board</li><li>Boosts for more moves, more time or an extra life, with 3 to start</li><li>Your ten best runs in a high score list</li><li>Plays offline, with no ads and no account</li></ul></article>
+    <article><h3>Beta, build 10</h3><p class="when"><time datetime="2026-12-29">December 29, 2026</time></p>
+      <ul><li>New guided first round. You can skip it, and losing it costs no life</li></ul></article>
+    <article><h3>Beta, build 9</h3><p class="when"><time datetime="2026-12-28">December 28, 2026</time></p>
+      <ul><li>New boosts and a shop</li><li>Simpler main menu</li><li>"Picks" are now called "moves"</li></ul></article>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="support/">Support</a><a href="privacy/">Privacy policy</a><span>© 2026 Hanzla Sajid</span></div></footer>
+<script>
+// Clips play only while on screen, and never by themselves for people who asked for less motion.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const seen = new IntersectionObserver(list => list.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .4 })
+  document.querySelectorAll('.loop').forEach(v => seen.observe(v))
+}
+</script>
+</body>
+</html>
